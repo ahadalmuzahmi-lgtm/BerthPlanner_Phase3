@@ -1,0 +1,26 @@
+@model VesselDto
+@{
+    bool editing = Model.VesselId > 0;
+    string action = editing ? "Edit" : "Create";
+    ViewData["Title"] = editing ? "Edit vessel" : "Register vessel";
+}
+<div class="headline">
+    <div><h1>@ViewData["Title"]</h1><p>Submit vessel information to the Berth Planner Web API.</p></div>
+    <a class="button" asp-action="Index">Back to vessels</a>
+</div>
+<form class="panel form-panel" asp-action="@action" asp-route-id="@(editing ? Model.VesselId : (int?)null)" method="post">
+    <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
+    <div class="form-grid">
+        <div><label asp-for="VesselName"></label><input asp-for="VesselName" required maxlength="100"/><span asp-validation-for="VesselName"></span></div>
+        <div><label asp-for="Imonumber"></label><input asp-for="Imonumber" required pattern="[0-9]{7}" maxlength="7" inputmode="numeric"/><span asp-validation-for="Imonumber"></span></div>
+        <div><label asp-for="Length"></label><input asp-for="Length" type="number" min="0.01" step="any" required/><span asp-validation-for="Length"></span></div>
+        <div><label asp-for="Draft"></label><input asp-for="Draft" type="number" min="0.01" step="any" required/><span asp-validation-for="Draft"></span></div>
+        <div><label asp-for="CargoType"></label><select asp-for="CargoType" required>
+            <option value="1">Medical</option><option value="2">Food</option><option value="3">Fuel</option>
+            <option value="4">Container</option><option value="5">Bulk</option><option value="6">General</option>
+        </select><span asp-validation-for="CargoType"></span></div>
+        <div><label asp-for="AgentName"></label><input asp-for="AgentName" required maxlength="100"/><span asp-validation-for="AgentName"></span></div>
+        <div class="wide"><label asp-for="AgentEmail"></label><input asp-for="AgentEmail" type="email" required maxlength="255"/><span asp-validation-for="AgentEmail"></span></div>
+    </div>
+    <div class="actions form-actions"><button class="primary" type="submit">@(editing ? "Save changes" : "Register vessel")</button><a class="button" asp-action="Index">Cancel</a></div>
+</form>

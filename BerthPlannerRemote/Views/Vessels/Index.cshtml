@@ -1,0 +1,53 @@
+@model List<VesselDto>
+@{
+    ViewData["Title"] = "Vessels";
+    string? search = ViewBag.Search as string;
+    string Cargo(int type) => type switch { 1 => "Medical", 2 => "Food", 3 => "Fuel", 4 => "Container", 5 => "Bulk", 6 => "General", _ => "Unknown" };
+}
+<div class="headline">
+    <div><h1>Registered vessels</h1><p>Search and manage vessel records through the Web API.</p></div>
+    <a class="button primary" asp-action="Create">+ Register vessel</a>
+</div>
+<div class="panel">
+    <form asp-action="Index" method="get" class="search">
+        <label for="search" class="sr-only">Search vessels</label>
+        <input id="search" name="search" value="@search" placeholder="Search by vessel name or IMO number" />
+        <button type="submit" class="primary">Search</button>
+        @if (!string.IsNullOrWhiteSpace(search)) { <a class="button" asp-action="Index">Clear</a> }
+    </form>
+    @if (ViewBag.Error is string error)
+    {
+        <div class="notice error" role="alert">@error</div>
+    }
+    else if (Model.Count == 0)
+    {
+        <div class="empty">No vessels found.</div>
+    }
+    else
+    {
+        <div class="table-wrap">
+        <table>
+            <thead><tr><th>Vessel</th><th>IMO</th><th>Length (m)</th><th>Draft (m)</th><th>Cargo</th><th>Agent</th><th>Actions</th></tr></thead>
+            <tbody>
+            @foreach (var vessel in Model)
+            {
+                <tr>
+                    <td><strong>@vessel.VesselName</strong></td>
+                    <td>@vessel.Imonumber</td>
+                    <td>@vessel.Length</td><td>@vessel.Draft</td>
+                    <td>@Cargo(vessel.CargoType)</td>
+                    <td>@vessel.AgentName</td>
+                    <td><div class="actions">
+                        <a class="button small" asp-action="Edit" asp-route-id="@vessel.VesselId">Edit</a>
+                        <a class="button small" asp-controller="Requests" asp-action="Create" asp-route-vesselId="@vessel.VesselId">Request berth</a>
+                        <form asp-action="Delete" asp-route-id="@vessel.VesselId" method="post" onsubmit="return confirm('Delete this vessel?');">
+                            <button type="submit" class="danger small">Delete</button>
+                        </form>
+                    </div></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        </div>
+    }
+</div>

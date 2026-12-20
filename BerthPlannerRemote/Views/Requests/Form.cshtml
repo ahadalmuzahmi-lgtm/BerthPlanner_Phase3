@@ -1,0 +1,28 @@
+@model RequestForm
+@{
+    bool editing = Model.RequestId > 0;
+    string action = editing ? "Edit" : "Create";
+    ViewData["Title"] = editing ? "Edit request" : "Request a berth";
+}
+<div class="headline">
+    <div><h1>@ViewData["Title"]</h1><p>Select a vessel, berth and booking period.</p></div>
+    <a class="button" asp-action="Index">Back to requests</a>
+</div>
+<form class="panel form-panel" asp-action="@action" asp-route-id="@(editing ? Model.RequestId : (int?)null)" method="post">
+    <div asp-validation-summary="ModelOnly" class="validation" role="alert"></div>
+    <div class="form-grid">
+        <div>
+            <label asp-for="VesselId"></label>
+            <select asp-for="VesselId" asp-items="ViewBag.Vessels" required><option value="">Select a vessel</option></select>
+            <span asp-validation-for="VesselId"></span>
+        </div>
+        <div>
+            <label asp-for="BerthId"></label>
+            <select asp-for="BerthId" asp-items="ViewBag.Berths" required><option value="">Select a berth</option></select>
+            <span asp-validation-for="BerthId"></span>
+        </div>
+        <div><label asp-for="ArrivalTime"></label><input asp-for="ArrivalTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required/><span asp-validation-for="ArrivalTime"></span></div>
+        <div><label asp-for="DepartureTime"></label><input asp-for="DepartureTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required/><span asp-validation-for="DepartureTime"></span></div>
+    </div>
+    <div class="actions form-actions"><button type="submit" class="primary">@(editing ? "Save changes" : "Submit request")</button><a class="button" asp-action="Index">Cancel</a></div>
+</form>
