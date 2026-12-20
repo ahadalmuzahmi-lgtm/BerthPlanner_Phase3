@@ -1,0 +1,51 @@
+@host = https://localhost:7145
+
+#vessels
+GET {{host}}/api/vessels
+###
+GET {{host}}/api/vessels?search=al
+###
+GET {{host}}/api/vessels/1
+###
+
+# add new vessel
+POST {{host}}/api/vessels
+Content-Type: application/json
+
+{"Imonumber": "9876543","VesselName":"Muscat Star", "Length": 120, "Draft":7.5, "CargoType": 4, "AgentName": "Ahmed", "AgentEmail":"ahmed@mail.com" }
+###
+#change the id to the one you want to update
+PUT {{host}}/api/vessels/1
+Content-Type: application/json
+
+{"VesselId":1, "Imonumber": "9876542", "VesselName": "Muscat Star 2", "Length":130, "Draft": 8, "CargoType": 4, "AgentName":"Ahmed", "AgentEmail": "ahmed@mail.com"}
+###
+#wont delete if it has requests
+DELETE {{host}}/api/vessels/1
+###
+
+
+#berth requests
+GET {{host}}/api/berthrequests
+###
+GET {{host}}/api/berthrequests?search=berth
+###
+GET {{host}}/api/berthrequests/1
+###
+# all the berths to choose from
+GET {{host}}/api/berthrequests/berths
+###
+#the vessel and berth id has to be in the database
+POST {{host}}/api/berthrequests
+Content-Type: application/json
+
+{"VesselId": 1, "BerthId":1, "ArrivalTime": "2027-03-01T10:00:00", "DepartureTime":"2027-03-02T10:00:00"}
+###
+
+#only pending can be updated or deleted
+PUT {{host}}/api/berthrequests/1
+Content-Type: application/json
+
+{"RequestId":1, "VesselId": 1, "BerthId": 1, "ArrivalTime":"2027-03-01T10:00:00", "DepartureTime": "2027-03-03T10:00:00" }
+###
+DELETE {{host}}/api/berthrequests/1
