@@ -1,0 +1,20 @@
+@model Berth
+@{
+    ViewData["Title"] ="Delete Berth" ;  //title for the tab
+    string[] statusNames ={"Available", "Under Maintenance", "Inactive" };
+}
+<h2>Delete Berth</h2>
+<p class="text-danger">Are you sure you want to delete this berth?</p>                <!-- confirm first-->
+
+<table class="table table-bordered">
+    <tr><th>Berth Name</th><td>@Model.BerthName</td></tr>
+    <tr><th>Max Length (m)</th><td>@Model.MaxLength</td></tr>
+    <tr><th>Max Depth (m)</th><td>@Model.MaxDepth</td></tr>
+    <tr><th>Status</th><td>@statusNames[Model.Status]</td></tr>
+</table>
+
+<form asp-action="DeleteBerth" method="post">         <!-- post because we change data-->
+    <input type="hidden" name="id" value="@Model.BerthId" />
+    <input type="submit" value="Delete" class="btn btn-danger"/>                <!-- save to database -->
+    <a asp-action="Berths" class="btn btn-secondary">Cancel</a>
+</form>

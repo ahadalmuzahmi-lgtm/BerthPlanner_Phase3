@@ -1,0 +1,62 @@
+@model List<Berth>
+@{
+    ViewData["Title"] ="Berth Management" ;
+    string[] statusNames = { "Available", "Under Maintenance", "Inactive" };    // 0 available 1 maintenance 2 inactive
+}
+<h2>Berth Management</h2>
+
+<!-- msgs from the controller -->
+@if(TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if(TempData["Error"] !=null )
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>         <!-- error msg in red-->
+}
+
+<!-- search -->
+<form asp-action="Berths" method="get" class="mb-3">                <!-- get because its only searching-->
+    <input type="text" name="search" value="@ViewData["Search"]" placeholder="Berth name" /> <!-- keep what user wrote -->
+    <input type="submit" value="Search" class="btn btn-primary btn-sm" />                <!-- do the search -->
+    <a asp-action="Berths" class="btn btn-secondary btn-sm">Show All</a>
+</form>
+
+<p>
+    <a asp-action="CreateBerth" class="btn btn-success btn-sm">Add New Berth</a>         <!-- open the add form -->
+    <a asp-action="Index" class="btn btn-info btn-sm">Request Approval</a>  <!-- link to other page -->
+</p>
+
+@if(Model.Count == 0)
+{ 
+    <p>No berths found.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped">         <!-- table to show the data-->
+        <thead> <!-- head of table-->
+            <tr>    <!-- new row -->
+                <th>Berth Name</th>
+                <th>Max Length (m)</th>
+                <th>Max Depth (m)</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Berth b in Model)
+            {
+                <tr>
+                    <td>@b.BerthName</td>
+                    <td>@b.MaxLength</td>
+                     <td>@b.MaxDepth</td>
+                    <td>@statusNames[b.Status]</td>
+                    <td>
+                        <a asp-action="EditBerth" asp-route-id="@b.BerthId">Edit</a> |
+                        <a asp-action="DeleteBerth" asp-route-id="@b.BerthId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

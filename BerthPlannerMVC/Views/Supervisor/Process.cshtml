@@ -1,0 +1,67 @@
+@model BerthPlannerMVC.ViewModels.ProcessRequestViewModel
+@{
+    ViewData["Title"] = "Process Request";
+    string[] cargoNames ={"Unknown", "Medical", "Food", "Fuel", "Container", "Bulk", "General" };         //cargo is saved as number so we need the name
+    string[] statusNames = { "Pending", "Approved", "Rejected" }; //to show the status name not number
+}
+
+<h2>Process Request</h2>
+
+<!-- info about the request --> 
+@if(Model.Request !=null )
+{
+    <table class="table table-bordered">
+        <tr><th>Request No.</th><td>@Model.Request.RequestId</td></tr> 
+        <tr><th>Vessel</th><td>@Model.Request.Vessel.VesselName</td></tr>
+        <tr><th>Cargo Type</th><td>@cargoNames[Model.Request.Vessel.CargoType]</td></tr>
+        <tr><th>Vessel Length / Draft (m)</th><td>@Model.Request.Vessel.Length / @Model.Request.Vessel.Draft</td></tr>
+        <tr><th>Berth</th><td>@Model.Request.Berth.BerthName</td></tr>
+        <tr><th>Berth Max Length / Depth (m)</th><td>@Model.Request.Berth.MaxLength / @Model.Request.Berth.MaxDepth</td></tr>
+        <tr><th>Arrival</th><td>@Model.Request.ArrivalTime.ToString("dd/MM/yyyy HH:mm")</td></tr>
+        <tr><th>Departure</th><td>@Model.Request.DepartureTime.ToString("dd/MM/yyyy HH:mm")</td></tr>
+        <tr><th>Status</th><td>@statusNames[Model.Request.Status]</td></tr>
+    </table>
+}
+
+<!-- if berth is busy show other options --> 
+@if (Model.NextAvailableTime != null)
+{
+    <p>The berth is busy at this time. Next available time: <b>@Model.NextAvailableTime.Value.ToString("dd/MM/yyyy HH:mm")</b></p>
+}
+@if(Model.AlternativeBerths.Count > 0)
+{
+    <p>Other berths available at this time:</p>
+    <ul>
+        @foreach (Berth b in Model.AlternativeBerths)
+        {
+            <li>@b.BerthName (max length @b.MaxLength m, max depth @b.MaxDepth m)</li>                <!-- name and size of the berth -->
+        }
+    </ul> 
+} 
+
+<form asp-action="Process" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>                <!-- errors from the controller-->
+    <input type="hidden" asp-for="RequestId" />  <!-- id is hidden-->
+
+
+    <div class="mb-3">
+        <label asp-for="Decision"></label>
+        <select asp-for="Decision" class="form-select">    <!-- choose from list -->
+            <option value="1">Approve</option>
+            <option value="2">Reject</option>
+        </select> 
+        <span asp-validation-for="Decision" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Note"></label>
+        <textarea asp-for="Note"  class="form-control" rows="3"></textarea> <!-- reason is needed if rejected -->
+        <span asp-validation-for="Note" class="text-danger"></span>  <!-- validation msg -->
+    </div>
+
+    <input type="submit" value="Save Decision" class="btn btn-primary"/>    <!-- save to database-->
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />  <!-- check the form before sending -->
+}

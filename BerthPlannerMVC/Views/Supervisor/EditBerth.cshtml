@@ -1,0 +1,44 @@
+@model BerthPlannerMVC.ViewModels.BerthViewModel
+@{
+    ViewData["Title"] = "Edit Berth"; // title of the page
+}
+
+<h2>Edit Berth</h2>
+<form asp-action="EditBerth" method="post">    <!-- send the form to controller-->
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>         <!-- errors from the controller -->
+    <input type="hidden" asp-for="BerthId" />    <!-- hidden id, user dont need to see it-->
+
+    <div class="mb-3">
+        <label asp-for="BerthName"></label>
+        <input asp-for="BerthName" class="form-control" />
+        <span asp-validation-for="BerthName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MaxLength"></label>
+        <input asp-for="MaxLength" type="number" step="any" class="form-control"/>    <!-- only numbers-->
+        <span asp-validation-for="MaxLength" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MaxDepth"></label>
+        <input asp-for="MaxDepth" type="number" step="any" class="form-control" />
+        <span asp-validation-for="MaxDepth" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Status"></label>
+        <select asp-for="Status" class="form-select">
+            <option value="0">Available</option>
+            <option value="1">Under Maintenance</option>
+            <option value="2">Inactive</option>
+        </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <input type="submit" value="Save Changes" class="btn btn-primary"/> <!-- submit btn-->
+    <a asp-action="Berths" class="btn btn-secondary">Back to List</a>    <!-- go back -->
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" /> <!-- check the form before sending-->
+}

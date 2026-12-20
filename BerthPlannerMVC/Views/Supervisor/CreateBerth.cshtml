@@ -1,0 +1,44 @@
+@model BerthPlannerMVC.ViewModels.BerthViewModel
+@{
+    ViewData["Title"] ="Add New Berth" ; // the title
+}
+
+<h2>Add New Berth</h2>
+
+<form asp-action="CreateBerth" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div> <!-- errors from the controller -->
+    <div class="mb-3">
+        <label asp-for="BerthName"></label>
+        <input asp-for="BerthName" class="form-control"/>
+        <span asp-validation-for="BerthName" class="text-danger"></span>  <!-- validation msg -->
+      </div>
+
+    <div class="mb-3">
+        <label asp-for="MaxLength"></label>
+        <input asp-for="MaxLength" type="number" step="any" class="form-control" />
+        <span asp-validation-for="MaxLength" class="text-danger"></span>
+    </div> 
+
+    <div class="mb-3">
+        <label asp-for="MaxDepth"></label>
+        <input asp-for="MaxDepth" type="number" step="any" class="form-control"/>
+        <span asp-validation-for="MaxDepth" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Status"></label>
+        <select asp-for="Status" class="form-select">         <!-- choose from list-->
+            <option value="0">Available</option> 
+            <option value="1">Under Maintenance</option>
+            <option value="2">Inactive</option>
+        </select> 
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <input type="submit" value="Add Berth" class="btn btn-primary" />                <!-- send it-->
+    <a asp-action="Berths"  class="btn btn-secondary">Back to List</a> <!-- go back -->
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />    <!-- check the form before sending -->
+}
