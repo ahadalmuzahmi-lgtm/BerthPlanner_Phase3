@@ -1,0 +1,24 @@
+@model Vessel
+@{ 
+    ViewData["Title"] = "Delete Vessel";                        //title of the page
+    string[] cargoNames ={"Unknown", "Medical", "Food", "Fuel", "Container", "Bulk", "General" };
+}
+
+<h2>Delete Vessel</h2>
+<p class="text-danger">Are you sure you want to delete this vessel?</p>
+
+<table class="table table-bordered">                                <!--the table -->
+    <tr><th>IMO Number</th><td>@Model.Imonumber</td></tr>
+    <tr><th>Vessel Name</th><td>@Model.VesselName</td></tr>
+    <tr><th>Length (m)</th><td>@Model.Length</td></tr>
+    <tr><th>Draft (m)</th><td>@Model.Draft</td></tr>
+    <tr><th>Cargo Type</th><td>@cargoNames[Model.CargoType]</td></tr>  <!-- name not number -->
+    <tr><th>Agent Name</th><td>@Model.AgentName</td></tr>
+    <tr><th>Agent Email</th><td>@Model.AgentEmail</td></tr>
+</table>
+
+<form asp-action="DeleteVessel" method="post">
+    <input type="hidden" name="id" value="@Model.VesselId"/>
+    <input type="submit" value="Delete"  class="btn btn-danger" />    <!-- send it -->
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

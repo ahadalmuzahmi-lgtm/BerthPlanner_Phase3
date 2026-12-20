@@ -1,0 +1,62 @@
+@model BerthPlannerMVC.ViewModels.RequestViewModel
+@{
+    ViewData["Title"] ="Edit Berth Request" ;
+}
+
+
+<h2>Edit Berth Request</h2>
+
+<form asp-action="EditRequest" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="RequestId"/> <!-- id is hidden-->
+
+    <div class="mb-3">
+        <label asp-for="VesselId"></label>
+        <select asp-for="VesselId" asp-items="Model.Vessels" class="form-select">    <!-- list comes from controller -->
+            <option value="0">Choose a vessel</option>  <!-- 0 means nothing choosen -->
+        </select>
+        <span asp-validation-for="VesselId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BerthId"></label>
+        <select asp-for="BerthId" asp-items="Model.Berths"  class="form-select">
+            <option value="0">Choose a berth</option>
+        </select>
+        <span asp-validation-for="BerthId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ArrivalTime"></label>
+        <input asp-for="ArrivalTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" /> <!-- choose day and time -->
+        <span asp-validation-for="ArrivalTime" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DepartureTime"></label>
+        <input asp-for="DepartureTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+        <span asp-validation-for="DepartureTime" class="text-danger"></span>
+    </div>
+
+    <input type="submit" value="Save Changes" class="btn btn-primary"/>                <!-- save to database -->
+    <a asp-action="Requests" class="btn btn-secondary">Back to List</a>  <!-- dont save and go back-->
+</form>
+
+<!-- suggest other time or berth if its not possible -->
+@if(Model.NextAvailableTime !=null )
+{
+    <p class="mt-3">Next available time for this berth: <b>@Model.NextAvailableTime.Value.ToString("dd/MM/yyyy HH:mm")</b></p>         <!-- first free time for this berth -->
+}
+@if (Model.AlternativeBerths.Count > 0)
+{
+    <p class="mt-3">Other berths available at this time:</p>
+    <ul>                <!-- list of other berths -->
+        @foreach (Berth b in Model.AlternativeBerths)
+        {
+            <li>@b.BerthName (max length @b.MaxLength m, max depth @b.MaxDepth m)</li>                <!-- name and size of the berth-->
+        }
+    </ul>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" /> <!-- client side validation-->
+}

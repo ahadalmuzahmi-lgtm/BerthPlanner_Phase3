@@ -1,0 +1,64 @@
+@model BerthPlannerMVC.ViewModels.VesselViewModel
+@{
+    ViewData["Title"] = "Edit Vessel"; // the title
+}
+<h2>Edit Vessel</h2>
+
+<form asp-action="EditVessel" method="post"> <!-- send the form to controller -->
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>         <!-- errors from the controller -->
+    <input type="hidden" asp-for="VesselId" /> <!-- hidden id, user dont need to see it -->
+
+    <div class="mb-3">
+        <label asp-for="Imonumber"></label>
+        <input asp-for="Imonumber" class="form-control"/>         <!-- must be 7 digits -->
+        <span asp-validation-for="Imonumber" class="text-danger"></span> <!-- validation msg-->
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VesselName"></label>
+        <input asp-for="VesselName" class="form-control" /> 
+        <span asp-validation-for="VesselName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Length"></label>
+        <input asp-for="Length" type="number" step="any" class="form-control" />                <!-- only numbers-->
+        <span asp-validation-for="Length" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Draft"></label>
+        <input asp-for="Draft" type="number" step="any" class="form-control"/>
+        <span asp-validation-for="Draft" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3"> 
+        <label asp-for="CargoType"></label>
+        <select asp-for="CargoType" class="form-select">  <!-- choose from list-->
+            <option value="1">Medical</option>
+            <option value="2">Food</option>
+            <option value="3">Fuel</option>
+            <option value="4">Container</option>
+            <option value="5">Bulk</option>
+            <option value="6">General</option>
+        </select>
+        <span asp-validation-for="CargoType" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AgentName"></label>
+        <input asp-for="AgentName" class="form-control" />
+        <span asp-validation-for="AgentName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AgentEmail"></label>
+        <input asp-for="AgentEmail" class="form-control"/> <!-- has to be real email format -->
+        <span asp-validation-for="AgentEmail" class="text-danger"></span> 
+    </div>
+
+    <input type="submit" value="Save Changes" class="btn btn-primary" /> 
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>  <!-- go back-->
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>    <!-- check the form before sending -->
+}

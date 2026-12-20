@@ -1,0 +1,68 @@
+@model List<BerthRequest>
+@{
+    ViewData["Title"] = "My Berth Requests";
+    string[] statusNames = { "Pending", "Approved", "Rejected" };                // to show the status name not number
+}
+
+<h2>My Berth Requests</h2>
+
+
+<!-- msgs from the controller -->
+@if(TempData["Success"] !=null )
+{
+    <div class="alert alert-success">@TempData["Success"]</div>  <!-- comes from TempData-->
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>         <!-- show the error-->
+}
+
+<p>
+    <a asp-action="CreateRequest"  class="btn btn-success btn-sm">New Berth Request</a>
+    <a asp-action="Index" class="btn btn-info btn-sm">My Vessels</a>         <!-- go to the other page -->
+</p>
+
+@if (Model.Count ==0 )
+{
+    <p>No berth requests found.</p> <!-- nothing in the list-->
+}
+else
+{
+    <table class="table table-bordered table-striped"> <!-- show all info -->
+        <thead>
+            <tr> <!-- one row for each one-->
+                <th>Request No.</th>
+                <th>Vessel</th>
+                <th>Berth</th>
+                <th>Arrival</th>
+                <th>Departure</th>
+                <th>Status</th>
+                <th>Supervisor Note</th>
+                <th>Actions</th>
+            </tr>
+          </thead>
+        <tbody>
+            @foreach (BerthRequest r in Model)
+            {
+                <tr>
+                    <td>@r.RequestId</td> 
+                    <td>@r.Vessel.VesselName</td>
+                    <td>@r.Berth.BerthName</td>
+                    <td>@r.ArrivalTime.ToString("dd/MM/yyyy HH:mm")</td> <!-- date and time-->
+                    <td>@r.DepartureTime.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@statusNames[r.Status]</td>
+                    <td>@r.SupervisorNote</td> <!-- can be empty-->
+                    <td>
+                        <!-- only pending can be edit or delete -->
+                        @if (r.Status == 0)
+                        {
+                            <a asp-action="EditRequest" asp-route-id="@r.RequestId">Edit</a>                <!-- send the id to edit page-->
+                            <span> | </span>
+                            <a asp-action="DeleteRequest" asp-route-id="@r.RequestId">Delete</a> <!-- go to confirm page first-->
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

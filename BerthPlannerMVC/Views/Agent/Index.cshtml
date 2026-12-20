@@ -1,0 +1,69 @@
+@model List<Vessel>
+@{
+    ViewData["Title"] ="My Vessels" ;                // title for the tab
+    string[] cargoNames = { "Unknown", "Medical", "Food", "Fuel", "Container", "Bulk", "General" };
+}
+
+<h2>My Vessels</h2> 
+<!-- msgs from the controller -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>                <!-- show success msg-->
+} 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div> <!-- if something went wrong -->
+}
+
+
+<!-- search -->
+<form asp-action="Index" method="get" class="mb-3">
+    <input type="text" name="search" value="@ViewData["Search"]" placeholder="Vessel name or IMO number" /> <!-- the search box -->
+    <input type="submit" value="Search" class="btn btn-primary btn-sm" />         <!-- do the search -->
+    <a asp-action="Index" class="btn btn-secondary btn-sm">Show All</a>
+</form>
+
+<p>
+    <a asp-action="CreateVessel" class="btn btn-success btn-sm">Add New Vessel</a>
+    <a asp-action="Requests" class="btn btn-info btn-sm">My Berth Requests</a>         <!-- link to other page -->
+</p>
+
+@if (Model.Count ==0 )
+{
+    <p>No vessels found.</p>  <!-- if its empty-->
+}
+else
+{
+    <table class="table table-bordered table-striped">  <!-- the table -->
+        <thead>                <!-- head of table-->
+            <tr>
+                <th>IMO Number</th>
+                <th>Vessel Name</th>
+                <th>Length (m)</th>
+                <th>Draft (m)</th>
+                 <th>Cargo Type</th>
+                <th>Agent Name</th> 
+                <th>Agent Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Vessel v in Model)
+            {
+                <tr>
+                    <td>@v.Imonumber</td>
+                    <td>@v.VesselName</td>
+                    <td>@v.Length</td>
+                    <td>@v.Draft</td> 
+                     <td>@cargoNames[v.CargoType]</td>    <!-- get the name from the array-->
+                    <td>@v.AgentName</td>
+                    <td>@v.AgentEmail</td>
+                    <td>
+                        <a asp-action="EditVessel" asp-route-id="@v.VesselId">Edit</a> |
+                        <a asp-action="DeleteVessel" asp-route-id="@v.VesselId">Delete</a>  <!-- delete this one-->
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
