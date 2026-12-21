@@ -1,8 +1,40 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="bp-hero text-center">
+    <h1>Berth Planner</h1>
+    <p class="lead mb-0">Plan vessel arrivals, manage berths and approve berth requests in one place.</p>
+</div>
+
+<div class="row g-4">
+    <!-- shipping agent card -->
+    <div class="col-md-6">
+        <div class="card bp-card h-100">
+            <div class="card-body">
+                <h4 class="card-title">Shipping Agent</h4>
+                <p class="card-text text-muted">Register your vessels and ask for a berth for the arrival and departure time you need.</p>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" asp-controller="Agent" asp-action="Index">My Vessels</a>
+                    <a class="btn btn-outline-primary" asp-controller="Agent" asp-action="Requests">My Berth Requests</a>
+                    <a class="btn btn-outline-primary" asp-controller="Agent" asp-action="CreateRequest">New Berth Request</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- port supervisor card -->
+    <div class="col-md-6">
+        <div class="card bp-card h-100">
+            <div class="card-body">
+                <h4 class="card-title">Port Supervisor</h4>
+                <p class="card-text text-muted">Review the requests, approve or reject them and keep the list of berths up to date.</p>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" asp-controller="Supervisor" asp-action="Index">Request Approval</a>
+                    <a class="btn btn-outline-primary" asp-controller="Supervisor" asp-action="Berths">Berths</a>
+                    <a class="btn btn-outline-primary" asp-controller="Supervisor" asp-action="CreateBerth">Add Berth</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
